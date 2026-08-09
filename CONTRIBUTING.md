@@ -36,8 +36,6 @@ scripts/            benchmark and publish tooling
 
 ## The rules that are not up for debate
 
-These come from SPEC.md and they are what makes the number trustworthy:
-
 - The sentinel never breaks the host application. Every patch site is
   guarded, and repeated internal errors disable the sentinel, not the app.
 - Nothing leaves the process. No telemetry, no version checks, ever.
