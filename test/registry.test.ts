@@ -46,6 +46,24 @@ describe("classify", () => {
     expect(classify("api.stripe.com", "/v1/charges")).toBeNull();
   });
 
+  it("ignores ports and case on known hosts", () => {
+    expect(classify("API.OPENAI.COM:443", "/v1/chat/completions")).toEqual({
+      provider: "openai",
+      knownProvider: true,
+    });
+  });
+
+  it("covers cohere-style embed and rerank shapes", () => {
+    expect(classify("api.cohere.com", "/v2/embed")).toEqual({
+      provider: "cohere",
+      knownProvider: true,
+    });
+    expect(classify("api.cohere.com", "/v2/rerank")).toEqual({
+      provider: "cohere",
+      knownProvider: true,
+    });
+  });
+
   it("honours extraHosts including ports", () => {
     setExtraHosts(["localhost:11434", "llm.internal.acme.com"]);
     expect(classify("localhost:11434", "/api/chat")).toEqual({

@@ -84,16 +84,16 @@ export function formatSummary(report: SentinelReport): string {
   for (const e of pure) {
     lines.push("");
     lines.push(
-      `  ${n(e.uncaptured)} calls to ${e.host} are not covered by any`,
+      `  ${n(e.uncaptured)} calls to ${e.host} ${e.path} are not covered by any`,
       "  instrumentation. Add an adapter or these are invisible to your traces.",
     );
   }
   for (const e of mixed) {
     lines.push("");
     lines.push(
-      `  ${n(e.uncaptured)} of ${n(e.total)} calls to ${e.host} had no active trace`,
-      "  context. That is either an uninstrumented code path or async context",
-      "  lost in a queue, batch or worker. Run proofbook-sentinel doctor.",
+      `  ${n(e.uncaptured)} of ${n(e.total)} calls to ${e.host} ${e.path} had no active`,
+      "  trace context. That is either an uninstrumented code path or async",
+      "  context lost in a queue, batch or worker. Run proofbook-sentinel doctor.",
     );
   }
   for (const e of unknownHosts) {

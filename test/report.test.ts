@@ -69,7 +69,8 @@ describe("formatSummary", () => {
     );
     expect(out).toContain("mixed");
     expect(out).not.toContain("not covered by any");
-    expect(out).toContain("uninstrumented code path or async context");
+    expect(out).toContain("uninstrumented code path");
+    expect(out).toContain("api.openai.com  /v1/chat/completions");
     expect(out).toContain("doctor");
   });
 

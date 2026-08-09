@@ -179,6 +179,38 @@ on top and says so in the report; it never unwraps anyone else's patch.
 Overhead is one classification, one context read and one counter increment
 per intercepted call, benchmarked under 50 microseconds.
 
+## Runnable examples
+
+The `examples/` directory has three self-contained examples. Each starts a
+local mock provider, so nothing needs an API key and nothing leaves your
+machine. Clone the repository, `npm install && npm run build`, then:
+
+```bash
+sh examples/01-zero-code/run.sh       # attached via NODE_OPTIONS only
+node examples/02-programmatic/app.mjs # start() in code, JSON report on exit
+node examples/03-with-tracing/app.mjs # real OTel tracing, partial coverage
+```
+
+The third one is the whole tool in one screen. It instruments six chat
+calls, leaves one raw call next to them, and never instruments the
+embeddings endpoint at all, which is exactly how production drifts:
+
+```
+proofbook-sentinel  tracing-example  0s
+
+  127.0.0.1  /v1/chat/completions          7   mixed
+  127.0.0.1  /v1/embeddings                4   UNCAPTURED
+
+  11 calls, 6 captured (54.5%), 5 uncaptured
+
+  4 calls to 127.0.0.1 /v1/embeddings are not covered by any
+  instrumentation. Add an adapter or these are invisible to your traces.
+
+  1 of 7 calls to 127.0.0.1 /v1/chat/completions had no active
+  trace context. That is either an uninstrumented code path or async
+  context lost in a queue, batch or worker. Run proofbook-sentinel doctor.
+```
+
 ## Adding a provider
 
 The registry maps provider hosts and model API path shapes. When the
