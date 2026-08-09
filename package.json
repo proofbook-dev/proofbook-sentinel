@@ -1,0 +1,74 @@
+{
+  "name": "proofbook-sentinel",
+  "version": "0.1.0",
+  "description": "A coverage meter for LLM API calls. Counts every outbound request to a model provider and reports how many your tracing actually captured.",
+  "license": "MIT",
+  "author": "David Coallier <david@clearword.com>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/proofbook-dev/proofbook-sentinel.git"
+  },
+  "type": "module",
+  "sideEffects": [
+    "./dist/register.js",
+    "./dist/register.cjs"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./register": {
+      "import": "./dist/register.js",
+      "require": "./dist/register.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "proofbook-sentinel": "./dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.19.0"
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "npm run build && vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "bench": "npm run build && node scripts/bench.mjs"
+  },
+  "keywords": [
+    "llm",
+    "observability",
+    "opentelemetry",
+    "tracing",
+    "coverage",
+    "openai",
+    "anthropic",
+    "instrumentation"
+  ],
+  "peerDependencies": {
+    "@opentelemetry/api": ">=1.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@opentelemetry/api": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@opentelemetry/api": "^1.9.0",
+    "@opentelemetry/context-async-hooks": "^2.0.0",
+    "@opentelemetry/sdk-trace-node": "^2.0.0",
+    "esbuild": "^0.24.0",
+    "tsup": "^8.3.0",
+    "typescript": "^5.6.0",
+    "undici": "^7.0.0",
+    "vitest": "^3.0.0"
+  }
+}
