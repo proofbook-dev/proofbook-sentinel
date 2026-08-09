@@ -1,5 +1,11 @@
 # proofbook-sentinel
 
+[![npm](https://img.shields.io/npm/v/proofbook-sentinel)](https://www.npmjs.com/package/proofbook-sentinel)
+[![ci](https://github.com/proofbook-dev/proofbook-sentinel/actions/workflows/ci.yml/badge.svg)](https://github.com/proofbook-dev/proofbook-sentinel/actions/workflows/ci.yml)
+[![node](https://img.shields.io/node/v/proofbook-sentinel)](https://www.npmjs.com/package/proofbook-sentinel)
+[![dependencies](https://img.shields.io/badge/runtime_dependencies-0-brightgreen)](package.json)
+[![license](https://img.shields.io/npm/l/proofbook-sentinel)](LICENSE)
+
 Find out how many LLM calls your tracing is silently missing.
 
 The sentinel counts every outbound request your Node process makes to a model
@@ -42,12 +48,21 @@ and the denominator come from the same blind mechanism.
 The sentinel measures the denominator independently, one layer down, where
 every call has to pass no matter how it was made.
 
+## Install
+
+```bash
+npm install proofbook-sentinel
+```
+
+Node 18.19 or newer. ESM and CJS both work. `@opentelemetry/api` is an
+optional peer dependency: without it the sentinel still counts calls
+and reports coverage as unknown.
+
 ## Quick start
 
 Zero code changes, works in Docker, PM2, systemd, Kubernetes and most PaaS:
 
 ```bash
-npm install proofbook-sentinel
 NODE_OPTIONS='--import proofbook-sentinel/register' node app.js
 ```
 
