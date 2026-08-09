@@ -136,6 +136,17 @@ bypass the global dispatcher and are not seen either. Both undercount, never
 overcount. SDK retries count as separate calls, so the sentinel's total can
 legitimately exceed the span count in your tracing UI.
 
+One more, and it matters for reading the report: "captured" means an
+LLM-shaped span was active in the calling context at the moment the request
+left. The sentinel cannot see your exporter, so it infers coverage from
+context rather than observing what your backend received. Instrumentation
+that creates spans without making them active (plain `startSpan` with no
+`context.with`) is invisible to that check and reads as uncaptured. Every
+mainstream GenAI instrumentation sets its spans active, because nested
+spans depend on it, but if the report accuses an endpoint you know is
+traced, a hand-rolled wrapper doing exactly this is the first thing to
+look for.
+
 ## Configuration
 
 Environment variables, all optional:

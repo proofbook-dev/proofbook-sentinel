@@ -154,6 +154,13 @@ Three per-call states, and the third is load-bearing:
 - `ambiguous`: an active span that does not look like LLM instrumentation.
   Never reported as a confirmed miss.
 
+"Captured" is an inference, not an observation of the exporter: it means
+an LLM-shaped span was active in the calling context when the request
+left. Instrumentation that creates spans without setting them active
+(plain `startSpan`, no `context.with`) reads as uncaptured. Mainstream
+GenAI instrumentations set spans active because nesting requires it, but
+the README must state this limit plainly.
+
 `spanLooksGenAI` is feature-detected. `span.attributes` is an SDK
 implementation detail, not part of the API contract; vendor tracers wrap
 spans differently. When internals are unreadable the answer is ambiguous,
