@@ -12,8 +12,10 @@ export function looksLikeRuntimeFetch(fn: unknown): boolean {
     if (fn.name !== "fetch") return false;
     const source = Function.prototype.toString.call(fn);
     if (source.includes("[native code]")) return true; // Deno, Workers, Bun
-    // Node's lazy-loading bootstrap wrapper around undici fetch.
-    if (source.includes("fetchImpl") || source.includes("lazy loading of undici")) return true;
+    // Node's lazy-loading bootstrap wrapper around undici fetch. The
+    // marker changed across Node versions: 18 uses lazyUndici, 20+ uses
+    // fetchImpl and a lazy-loading comment.
+    if (/fetchImpl|lazyUndici|lazy loading of undici/i.test(source)) return true;
     return false;
   } catch {
     return false;
