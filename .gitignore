@@ -2,3 +2,4 @@ node_modules/
 dist/
 *.tsbuildinfo
 sentinel.json
+SPEC.md
