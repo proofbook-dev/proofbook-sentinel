@@ -3,3 +3,4 @@ dist/
 *.tsbuildinfo
 sentinel.json
 SPEC.md
+publish/
